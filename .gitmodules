@@ -1,0 +1,15 @@
+[submodule "Solution"]
+	path = Solution
+	url = https://github.com/sapph42/SapphTools.SJSolution.git
+[submodule "JournalingWpf"]
+	path = JournalingWpf
+	url = https://github.com/sapph42/SapphTools.Journaling.git
+[submodule "SecureIO"]
+	path = SecureIO
+	url = https://github.com/sapph42/SapphTools.SecureIO
+[submodule "WpfRtfEditor"]
+	path = WpfRtfEditor
+	url = https://github.com/sapph42/SapphTools.WpfRtfEditor
+[submodule "WpfColorPicker"]
+	path = WpfColorPicker
+	url = https://github.com/sapph42/SapphTools.WpfColorPicker
