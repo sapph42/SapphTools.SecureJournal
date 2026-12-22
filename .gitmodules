@@ -13,3 +13,6 @@
 [submodule "WpfColorPicker"]
 	path = WpfColorPicker
 	url = https://github.com/sapph42/SapphTools.WpfColorPicker
+[submodule "Credential"]
+	path = Credential
+	url = https://github.com/sapph42/SapphTools.Credential
