@@ -10,9 +10,15 @@ on:
       - wpfcolorpicker-updated
       - wpfrtfeditor-updated
 
+concurrency:
+  group: submodule-update
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   update-pointer:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Parent Repo
         uses: actions/checkout@v5
@@ -75,5 +81,6 @@ jobs:
           else
             git add "$SUBMODULE_DIR"
             git commit -m "chore(deps): auto-update $SUBMODULE_NAME to commit ${{ github.event.client_payload.sha }} [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
