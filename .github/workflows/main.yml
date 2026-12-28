@@ -1,0 +1,79 @@
+name: Update Submodule on Dispatch
+
+on:
+  repository_dispatch:
+    types:
+      - credential-updated
+      - journalingwpf-updated
+      - secureio-updated
+      - solution-updated
+      - wpfcolorpicker-updated
+      - wpfrtfeditor-updated
+
+jobs:
+  update-pointer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Parent Repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          submodules: true
+
+      - name: Resolve Submodule Folder Name
+        run: |
+          EVENT_TYPE="${{ github.event.action }}"
+
+          case "$EVENT_TYPE" in
+            "credential-updated")
+              FOLDER="Credential"
+              REPO="SapphTools.Credential"
+              ;;
+            "journalingwpf-updated")
+              FOLDER="JournalingWpf"
+              REPO="SapphTools.Journaling"
+              ;;
+            "secureio-updated")
+              FOLDER="SecureIO"
+              REPO="SapphTools.SecureIO"
+              ;;
+            "solution-updated")
+              FOLDER="Solution"
+              REPO="SapphTools.SJSolution"
+              ;;
+            "wpfcolorpicker-updated")
+              FOLDER="WpfColorPicker"
+              REPO="SapphTools.WpfColorPicker"
+              ;;
+            "wpfrtfeditor-updated")
+              FOLDER="WpfRtfEditor"
+              REPO="SapphTools.WpfRtfEditor"
+              ;;
+            *)
+              echo "Unknown event type: $EVENT_TYPE"
+              exit 1
+              ;;
+          esac
+
+          echo "SUBMODULE_DIR=$FOLDER" >> $GITHUB_ENV
+          echo "SUBMODULE_NAME=$REPO" >> $GITHUB_ENV
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Update Submodule Pointer
+        run: |
+          git submodule update --init --recursive
+          git submodule update --remote -- "$SUBMODULE_DIR"
+
+      - name: Commit and Push Pointer Update
+        run: |
+          if git diff --quiet; then
+            echo "Pointer to $SUBMODULE_NAME already up to date."
+          else
+            git add submodule-1-folder-name
+            git commit -m "chore(deps): auto-update $SUBMODULE_NAME to commit ${{ github.event.client_payload.sha }} [skip ci]"
+            git push origin HEAD:main
+          fi
