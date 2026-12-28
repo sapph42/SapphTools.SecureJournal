@@ -73,7 +73,7 @@ jobs:
           if git diff --quiet; then
             echo "Pointer to $SUBMODULE_NAME already up to date."
           else
-            git add submodule-1-folder-name
+            git add "$SUBMODULE_DIR"
             git commit -m "chore(deps): auto-update $SUBMODULE_NAME to commit ${{ github.event.client_payload.sha }} [skip ci]"
             git push origin HEAD:main
           fi
